@@ -9,20 +9,22 @@ def limpar_tela():
 
 def exibir_tabuleiro(tabuleiro_lista):
 
+    limpar_tela()
     print("=================================")
     print("II        JOGO DA VELHA        ||")
     print("=================================")
-
+    
     print(f'|-----|-----|-----|')
-    for posicao in range(9, 0, -3):
-        
-        print(f'|  {tabuleiro_lista[posicao - 3]}  |  {tabuleiro_lista[posicao - 2]}  |  {tabuleiro_lista[posicao - 1]}  |')
-        print(f'|-----|-----|-----|')
-        
+    print(f'|  {tabuleiro_lista[6]}  |  {tabuleiro_lista[7]}  |  {tabuleiro_lista[8]}  |')
+    print(f'|-----|-----|-----|')
+    print(f'|  {tabuleiro_lista[3]}  |  {tabuleiro_lista[4]}  |  {tabuleiro_lista[5]}  |')
+    print(f'|-----|-----|-----|')
+    print(f'|  {tabuleiro_lista[0]}  |  {tabuleiro_lista[1]}  |  {tabuleiro_lista[2]}  |')
+    print(f'|-----|-----|-----|')
+     
 def escolher_posicao(simbolo, tabuleiro_lista):
 
     while True:
-        limpar_tela()
         
         exibir_tabuleiro(tabuleiro_lista)
         print(f"Vez do '{simbolo}'")
@@ -45,8 +47,9 @@ def escolher_posicao(simbolo, tabuleiro_lista):
                 print("Escolha uma posição entre 1 e 9")
         
         except:
-            print("Escolha um número entre 1 e 9")
             exibir_tabuleiro(tabuleiro_lista)
+            print("Escolha um número entre 1 e 9")
+            
 
 def trocar_a_vez(simbolo_anterior):
 
@@ -57,12 +60,12 @@ def trocar_a_vez(simbolo_anterior):
     
 def verificar_vitoria(tabuleiro_lista, simbolo):
 
-    
     #verificação de vitorias horizontais
     for posicao in range(0, 9, 3):
         if tabuleiro_lista[posicao] == tabuleiro_lista[posicao + 1] == tabuleiro_lista[posicao + 2]:
-            print(f"vitoria horizontal do '{simbolo}'")
             exibir_tabuleiro(tabuleiro_lista)
+            print(f"Vitoria horizontal do '{simbolo}'")
+            
             return True
         
         
@@ -70,19 +73,20 @@ def verificar_vitoria(tabuleiro_lista, simbolo):
 
         #verificação de vitorias verticais
         if tabuleiro_lista[posicao] == tabuleiro_lista[posicao + 3] == tabuleiro_lista[posicao + 6]:
-            print(f"vitoria vertical do '{simbolo}'")
             exibir_tabuleiro(tabuleiro_lista)
+            print(f"Vitoria vertical do '{simbolo}'")
             return True
                 
     #verificação de vitorias diagonais
     if tabuleiro_lista[0] == tabuleiro_lista[4] == tabuleiro_lista[8]:
+
         print(f"vitoria diagonal do '{simbolo}'")
-        exibir_tabuleiro(tabuleiro_lista)
+        
         return True
 
     elif tabuleiro_lista[2] == tabuleiro_lista[4] == tabuleiro_lista[6]:
-        print(f"vitoria diagonal do '{simbolo}'")
         exibir_tabuleiro(tabuleiro_lista)
+        print(f"vitoria diagonal do '{simbolo}'")
         return True
 
     else:
@@ -91,9 +95,9 @@ def verificar_vitoria(tabuleiro_lista, simbolo):
 def verificar_velha(tabuleiro_lista):
     posicoes_ocupadas = 0
 
-    for posicao in range(0, 9):
-        if (tabuleiro_lista[posicao] == 'X' or 'O'):
-            posicoes_ocupadas =+ 1
+    for posicao in tabuleiro_lista:
+        if (posicao == 'X') or (posicao == 'O'):
+            posicoes_ocupadas += 1
         else:
             pass
 
@@ -101,10 +105,9 @@ def verificar_velha(tabuleiro_lista):
         print("Deu velha!")
         return True
     else:
+
         return False
 
-
-   
 def game():
 
     tabuleiro_lista = ['1','2','3','4','5','6','7','8','9']
@@ -112,7 +115,7 @@ def game():
     simbolo = 'X'
     vitoria = False
     velha = False
-    
+    posicoes_ocupadas = 0
     
     while (vitoria == False):
 
